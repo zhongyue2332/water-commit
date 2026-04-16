@@ -3,7 +3,7 @@
   "displayName": "water-commit",
   "description": "Anhui Wote Water Science and Technology Co., Ltd Commit Standard Tool",
   "publisher": "zhongy",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "engines": {
     "vscode": "^1.100.0"
   },
@@ -55,6 +55,11 @@
           "type": "boolean",
           "default": false,
           "description": "提交完成后是否自动同步当前分支到远程仓库。"
+        },
+        "waterCommit.enableCommitDetail": {
+          "type": "boolean",
+          "default": true,
+          "description": "是否启用提交详情输入框。"
         }
       }
     }

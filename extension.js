@@ -222,6 +222,7 @@ function activate(context) {
 			const message = await vscode.window.showInputBox({
 				placeHolder: '请输入提交标题，例如：新增xx功能，修复xx问题，修改xx样式',
 				prompt: '输入提交标题（subject）',
+				ignoreFocusOut: true,
 				validateInput: text => (text.trim() ? null : '提交标题不能为空')
 			});
 
@@ -229,15 +230,24 @@ function activate(context) {
 				vscode.window.showInformationMessage('【waterCommit提示】：已取消提交');
 				return;
 			}
+
+			const vscodeConfig = vscode.workspace.getConfiguration('waterCommit');
+			const enableDetail = vscodeConfig.get('enableCommitDetail', true);
 			
-			// Step4: 输入提交详情
-			const msgbody = await vscode.window.showInputBox({
-				placeHolder: '请输入提交详情，注意换行请用\\n',
-				prompt: '(可选)输入提交详情（body）',
-			});
+			let msgbody;
+
+			if (enableDetail) {
+				// Step4: 输入提交详情，（按需）
+				msgbody = await vscode.window.showInputBox({
+					placeHolder: '请输入提交详情，注意换行请用\\n',
+					prompt: '(可选)输入提交详情（body）',
+					ignoreFocusOut: true
+				});
+			}
+			
 
 			// 按esc取消提交
-			if (msgbody === undefined) {
+			if (enableDetail && msgbody === undefined) {
 				vscode.window.showInformationMessage('【waterCommit提示】：已取消提交');
 				return;
 			}

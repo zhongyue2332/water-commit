@@ -17,6 +17,7 @@
 - 💎 支持 Emoji 类型标识（例如 ✨ feat、🐛 fix、🎨 ui）
 - 📋 暂存区无内容时自动执行 `git add -A`，默认开启，可通过配置 `waterCommit.autoGitAdd=false` 关闭
 - 🔄 支持自动推送远程仓库，默认关闭，可通过配置 `waterCommit.autoSyncRemote=true` 启用
+- 🗒️ 支持编写提交详情，默认启用，可通过配置 `waterCommit.enableCommitDetail=false` 关闭
 
 ## 🧩 环境要求
 
@@ -129,13 +130,24 @@
   "waterCommit.autoGitAdd": true,
 
   // 提交完成后是否自动同步当前分支到远程仓库。
-  "waterCommit.autoSyncRemote": false
+  "waterCommit.autoSyncRemote": false,
+
+  // 是否启用提交详情输入框。
+  "waterCommit.enableCommitDetail": true
 }
 ```
 ![设置](image/img6.png)
 
 
 ## 🕒 Changelog
+
+### 0.0.7
+
+**发布日期:** 2026-04-16
+
+**新增功能：**
+- 💡 当提交信息输入框失去焦点时不再取消提交
+- ⚙️ 新增`waterCommit.enableCommitDetail`配置，控制是否需要提交详情输入框，默认为`true`
 
 ### 0.0.6
 
